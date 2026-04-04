@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+:root {
+  --neo-bg: #fffdf5;
+  --neo-ink: #000000;
+  --neo-accent: #ff6b6b;
+  --neo-secondary: #ffd93d;
+  --neo-muted: #c4b5fd;
+  --neo-white: #ffffff;
+  --font-ui:
+    "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Helvetica Neue", sans-serif;
+  --font-display:
+    "Space Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei",
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--neo-bg);
+  color: var(--neo-ink);
+  font-family: var(--font-ui);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--neo-accent);
+  color: var(--neo-ink);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .neo-card {
+    border: 4px solid var(--neo-ink);
+    box-shadow: 8px 8px 0 0 var(--neo-ink);
+    transition:
+      transform 0.2s ease-out,
+      box-shadow 0.2s ease-out;
+  }
+
+  .neo-card:hover,
+  .neo-card:focus-within {
+    transform: translateY(-6px);
+    box-shadow: 12px 12px 0 0 var(--neo-ink);
+  }
+
+  .neo-button {
+    display: inline-flex;
+    min-height: 56px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    border: 4px solid var(--neo-ink);
+    padding: 0.85rem 1.35rem;
+    font-size: 0.9rem;
+    font-weight: 900;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    box-shadow: 6px 6px 0 0 var(--neo-ink);
+    transition:
+      transform 0.1s linear,
+      box-shadow 0.1s linear,
+      background-color 0.1s linear;
+  }
+
+  .neo-button:hover,
+  .neo-button:focus-visible {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 0 var(--neo-ink);
+    outline: none;
+  }
+
+  .neo-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+
+  .neo-tag {
+    display: inline-flex;
+    align-items: center;
+    border: 4px solid var(--neo-ink);
+    background: var(--neo-secondary);
+    color: var(--neo-ink);
+    padding: 0.45rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    box-shadow: 4px 4px 0 0 var(--neo-ink);
+  }
+
+  .neo-kicker {
+    display: inline-flex;
+    width: fit-content;
+    border: 4px solid var(--neo-ink);
+    background: var(--neo-white);
+    color: var(--neo-ink);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    box-shadow: 4px 4px 0 0 var(--neo-ink);
+  }
+
+  .neo-inline-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 0.35rem;
+  }
+
+  .neo-inline-link::after {
+    content: "→";
+    display: inline-block;
+  }
+}
+
+.text-stroke {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--neo-ink);
+  text-stroke: 2px var(--neo-ink);
+}
+
+.neo-grid {
+  background-image:
+    linear-gradient(to right, rgb(0 0 0 / 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(0 0 0 / 0.12) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.neo-dots {
+  background-image: radial-gradient(var(--neo-ink) 1.8px, transparent 1.8px);
+  background-size: 20px 20px;
+}
+
+.neo-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .neo-card:hover,
+  .neo-card:focus-within,
+  .neo-button:hover,
+  .neo-button:focus-visible,
+  .neo-button:active {
+    transform: none;
+  }
+}

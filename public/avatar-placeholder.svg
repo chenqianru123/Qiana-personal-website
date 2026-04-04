@@ -1,0 +1,15 @@
+<svg width="720" height="720" viewBox="0 0 720 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="720" height="720" fill="#FFFDF5"/>
+  <rect x="54" y="54" width="612" height="612" fill="#FFD93D" stroke="#000000" stroke-width="18"/>
+  <rect x="108" y="108" width="504" height="504" fill="#FFFFFF" stroke="#000000" stroke-width="14"/>
+  <circle cx="360" cy="300" r="112" fill="#C4B5FD" stroke="#000000" stroke-width="14"/>
+  <path d="M252 270C252 209.249 301.249 160 362 160H366C426.751 160 476 209.249 476 270V297H252V270Z" fill="#FF6B6B" stroke="#000000" stroke-width="14"/>
+  <path d="M214 566C214 474.321 288.321 400 380 400C471.679 400 546 474.321 546 566V612H214V566Z" fill="#C4B5FD" stroke="#000000" stroke-width="14"/>
+  <circle cx="316" cy="300" r="14" fill="#000000"/>
+  <circle cx="406" cy="300" r="14" fill="#000000"/>
+  <path d="M318 350C334.333 362.667 353.667 369 376 369C398.333 369 416 362.667 429 350" stroke="#000000" stroke-width="14" stroke-linecap="round"/>
+  <rect x="132" y="130" width="184" height="56" transform="rotate(-8 132 130)" fill="#FF6B6B" stroke="#000000" stroke-width="12"/>
+  <text x="161" y="167" fill="#000000" font-family="Arial, sans-serif" font-size="28" font-weight="700">动漫头像</text>
+  <rect x="420" y="540" width="170" height="54" transform="rotate(6 420 540)" fill="#FFD93D" stroke="#000000" stroke-width="12"/>
+  <text x="446" y="575" fill="#000000" font-family="Arial, sans-serif" font-size="24" font-weight="700">待替换</text>
+</svg>
