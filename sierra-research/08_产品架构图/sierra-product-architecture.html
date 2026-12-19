@@ -449,50 +449,6 @@
       }
     }
 
-    @media print {
-      .view-nav {
-        display: none;
-      }
-
-      .architecture-shell {
-        width: 100%;
-        margin: 0;
-        padding-right: 0;
-      }
-
-      #overview.active,
-      #layers.active,
-      #flow.active,
-      #roles.active {
-        display: block;
-      }
-
-      .module-grid,
-      .layer-grid,
-      .role-grid,
-      .flow-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      .detail-panel {
-        position: static;
-        width: 100%;
-        max-height: none;
-        margin: 20px 0 0;
-        overflow: visible;
-        box-shadow: none;
-      }
-
-      .module-card,
-      .layer,
-      .flow-node,
-      .role-card,
-      .detail-panel {
-        break-inside: avoid;
-        box-shadow: none;
-      }
-    }
-
     @media (max-width: 900px) {
       .architecture-shell {
         width: min(760px, calc(100% - 24px));
@@ -553,6 +509,50 @@
 
       .flow-node:nth-child(7)::after {
         display: none;
+      }
+    }
+
+    @media print {
+      .view-nav {
+        display: none;
+      }
+
+      .architecture-shell {
+        width: 100%;
+        margin: 0;
+        padding-right: 0;
+      }
+
+      #overview.active,
+      #layers.active,
+      #flow.active,
+      #roles.active {
+        display: block;
+      }
+
+      .module-grid,
+      .layer-grid,
+      .role-grid,
+      .flow-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .detail-panel {
+        position: static;
+        width: 100%;
+        max-height: none;
+        margin: 20px 0 0;
+        overflow: visible;
+        box-shadow: none;
+      }
+
+      .module-card,
+      .layer,
+      .flow-node,
+      .role-card,
+      .detail-panel {
+        break-inside: avoid;
+        box-shadow: none;
       }
     }
   </style>
@@ -902,10 +902,10 @@
           <span class="module-category">${module.category}</span>
         `;
 
-        card.addEventListener('mouseenter', () => showRelationship(module.id));
-        card.addEventListener('mouseleave', clearRelationship);
-        card.addEventListener('focus', () => showRelationship(module.id));
-        card.addEventListener('blur', clearRelationship);
+        card.addEventListener('mouseenter', () => updateRelationshipState(card, module.id, { hovered: true }));
+        card.addEventListener('mouseleave', () => updateRelationshipState(card, module.id, { hovered: false }));
+        card.addEventListener('focus', () => updateRelationshipState(card, module.id, { focused: true }));
+        card.addEventListener('blur', () => updateRelationshipState(card, module.id, { focused: false }));
         card.addEventListener('click', () => selectModule(module.id));
         card.addEventListener('keydown', event => {
           if (event.key !== 'Enter' && event.key !== ' ') return;
@@ -917,6 +917,23 @@
       });
 
       container.replaceChildren(...cards);
+    }
+
+    const relationshipStates = new WeakMap();
+
+    function updateRelationshipState(card, moduleId, { hovered = null, focused = null }) {
+      const state = relationshipStates.get(card) || { hovered: false, focused: false };
+
+      if (hovered !== null) state.hovered = hovered;
+      if (focused !== null) state.focused = focused;
+      relationshipStates.set(card, state);
+
+      if (state.hovered || state.focused) {
+        showRelationship(moduleId);
+        return;
+      }
+
+      clearRelationship();
     }
 
     function showRelationship(moduleId) {
