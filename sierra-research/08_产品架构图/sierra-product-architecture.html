@@ -112,7 +112,7 @@
       padding-right: 344px;
     }
 
-    #overview.active {
+    .module-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 16px;
@@ -170,6 +170,16 @@
 
     .module-card:focus-visible {
       outline: none;
+    }
+
+    .module-card.relationship-active {
+      border-color: var(--development);
+      box-shadow: 0 0 0 3px rgba(91, 91, 214, 0.18);
+    }
+
+    .module-card.relationship-source {
+      border-color: var(--platform);
+      box-shadow: 0 0 0 3px rgba(31, 78, 121, 0.25);
     }
 
     .module-card h3,
@@ -385,6 +395,17 @@
       text-align: center;
     }
 
+    .relationship-caption {
+      margin: 0;
+      padding: 12px 16px;
+      border: 1px dashed var(--card-border);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .view-button,
       .module-card,
@@ -395,6 +416,7 @@
 
       .view-button:hover,
       .module-card:hover,
+      .module-card:focus,
       .layer:hover,
       .role-card:hover {
         transform: none;
@@ -424,6 +446,50 @@
 
       .flow-node:nth-child(7)::after {
         display: none;
+      }
+    }
+
+    @media print {
+      .view-nav {
+        display: none;
+      }
+
+      .architecture-shell {
+        width: 100%;
+        margin: 0;
+        padding-right: 0;
+      }
+
+      #overview.active,
+      #layers.active,
+      #flow.active,
+      #roles.active {
+        display: block;
+      }
+
+      .module-grid,
+      .layer-grid,
+      .role-grid,
+      .flow-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .detail-panel {
+        position: static;
+        width: 100%;
+        max-height: none;
+        margin: 20px 0 0;
+        overflow: visible;
+        box-shadow: none;
+      }
+
+      .module-card,
+      .layer,
+      .flow-node,
+      .role-card,
+      .detail-panel {
+        break-inside: avoid;
+        box-shadow: none;
       }
     }
 
@@ -506,7 +572,10 @@
 
   <main class="architecture-shell">
     <section id="overview" class="view active">
-      <!-- 模块卡片由 JavaScript 渲染 -->
+      <div class="module-grid"></div>
+      <p class="relationship-caption" id="relationship-caption" aria-live="polite">
+        悬停或聚焦模块，查看其上下游关系。
+      </p>
     </section>
     <section id="layers" class="view">
       <div class="layer-grid">
@@ -582,8 +651,8 @@
         users: ['平台工程师', '研发工程师', '企业架构师'],
         inputs: ['Journeys', 'Tools', 'Knowledge', 'Simulations'],
         outputs: ['生产级 Agent 运行时'],
-        upstream: ['Agent SDK', 'Agent Studio', 'Unity'],
-        downstream: ['Channels', 'Tandem Voice', 'Integrations'],
+        upstream: [],
+        downstream: [],
         source: 'https://sierra.ai/product'
       },
       {
@@ -594,8 +663,8 @@
         users: ['研发工程师', '平台工程师'],
         inputs: ['客户目标', '工作流代码', '护栏', '技能', '系统集成'],
         outputs: ['可部署的代码化 Agent 定义', '模拟与调试结果'],
-        upstream: ['开发者编码环境', 'Agent Studio', 'Unity'],
-        downstream: ['Agent OS', 'Release Governance'],
+        upstream: [],
+        downstream: [],
         source: 'https://sierra.ai/product/agent-sdk'
       },
       {
@@ -606,8 +675,8 @@
         users: ['CX 团队', '产品经理', '运营团队'],
         inputs: ['业务目标', '操作流程', '知识库', '系统集成', '品牌规范'],
         outputs: ['Agent 配置', 'Journeys', '知识配置', '模拟结果'],
-        upstream: ['Ghostwriter', '业务流程与知识'],
-        downstream: ['Agent OS', 'Release Governance'],
+        upstream: [],
+        downstream: [],
         source: 'https://sierra.ai/product/agent-studio'
       },
       {
@@ -618,8 +687,8 @@
         users: ['研发工程师', '平台工程师', '产品经理'],
         inputs: ['代码库', 'Agent 配置', '团队工具链', '业务规则'],
         outputs: ['统一的 Agent 仓库版本', '可提交的变更'],
-        upstream: ['Agent SDK', 'Agent Studio'],
-        downstream: ['Agent OS', 'Release Governance'],
+        upstream: [],
+        downstream: [],
         source: 'https://sierra.ai/blog/unity'
       },
       {
@@ -630,8 +699,8 @@
         users: ['CX 团队', '产品经理', '运营团队'],
         inputs: ['目标描述', 'SOP', '访谈记录', '客户上下文', '运行数据'],
         outputs: ['草稿旅程', '配置变更', '模拟建议', '改进建议'],
-        upstream: ['Agent Studio', 'Context Engine', 'Insights'],
-        downstream: ['Agent Studio', 'Agent OS', 'Release Governance'],
+        upstream: [],
+        downstream: [],
         source: 'https://sierra.ai/product/ghostwriter'
       },
       {
@@ -642,8 +711,8 @@
         users: ['客户', 'CX 团队', '运营团队'],
         inputs: ['语音通话', '客户上下文', 'Agent 配置', 'Persona 配置'],
         outputs: ['自然语音对话', '实时问题解决', '人工交接上下文'],
-        upstream: ['Agent OS', 'Context Engine', 'Persona Studio'],
-        downstream: ['Channels', 'Insights'],
+        upstream: [],
+        downstream: [],
         source: 'https://sierra.ai/product/voice'
       },
       {
@@ -654,8 +723,8 @@
         users: ['CX 团队', '产品经理', '数据团队', '企业架构师'],
         inputs: ['客户数据', '交易数据', '互动记录', '实时行为信号', '业务规则'],
         outputs: ['客户记忆', '连续上下文', '个性化推荐', '下一步行动建议'],
-        upstream: ['Agent Data Platform', 'Agent OS'],
-        downstream: ['Agent OS', 'Tandem Voice', 'Channels', 'Insights'],
+        upstream: [],
+        downstream: [],
         source: 'https://sierra.ai/product/context-engine'
       },
       {
@@ -666,8 +735,8 @@
         users: ['CX 团队', '产品经理', '数据分析师', '运营团队'],
         inputs: ['互动数据', '业务指标', '实验配置', 'Agent 决策轨迹'],
         outputs: ['分析报表', '实验结果', '告警', '优化建议'],
-        upstream: ['Agent OS', 'Channels', 'Tandem Voice', 'Browser Tasks'],
-        downstream: ['Explorer', 'Ghostwriter', 'Agent Studio'],
+        upstream: [],
+        downstream: [],
         source: 'https://sierra.ai/product/insights'
       },
       {
@@ -678,8 +747,8 @@
         users: ['产品经理', '数据分析师', 'CX 团队'],
         inputs: ['自然语言问题', '互动数据', '指标数据', '客户对话样本'],
         outputs: ['答案', '趋势摘要', '改进建议'],
-        upstream: ['Insights', 'Agent Data Platform'],
-        downstream: ['Ghostwriter', 'Agent Studio'],
+        upstream: [],
+        downstream: [],
         source: 'https://sierra.ai/product/explorer'
       },
       {
@@ -690,8 +759,8 @@
         users: ['品牌团队', 'CX 团队', '产品经理'],
         inputs: ['品牌规范', '目标市场', '语气要求', '语言偏好'],
         outputs: ['Persona 配置', '语音与语言风格'],
-        upstream: ['Agent Studio', 'Ghostwriter'],
-        downstream: ['Tandem Voice', 'Channels', 'Agent OS'],
+        upstream: [],
+        downstream: [],
         source: 'https://sierra.ai/blog/introducing-voice-personas'
       },
       {
@@ -702,8 +771,8 @@
         users: ['客户', 'CX 团队', '运营团队'],
         inputs: ['Agent 配置', '客户消息', '渠道状态'],
         outputs: ['跨渠道客户互动', '人工交接', '事件记录'],
-        upstream: ['Agent OS', 'Tandem Voice', 'Context Engine', 'Persona Studio'],
-        downstream: ['Insights', 'Agent Data Platform'],
+        upstream: [],
+        downstream: [],
         source: 'https://sierra.ai/product/channels'
       },
       {
@@ -714,8 +783,8 @@
         users: ['客户', 'CX 团队', '业务运营团队'],
         inputs: ['任务目标', '系统登录授权', '网页操作流程'],
         outputs: ['完成的业务操作', '任务结果记录'],
-        upstream: ['Agent OS', 'Agent SDK'],
-        downstream: ['Insights', 'Agent Data Platform'],
+        upstream: [],
+        downstream: [],
         source: 'https://sierra.ai/blog/browser-tasks'
       },
       {
@@ -726,8 +795,8 @@
         users: ['数据团队', '企业架构师', '平台工程师'],
         inputs: ['对话记录', '客户数据', '交易数据', '库存和政策等结构化数据'],
         outputs: ['Agent 记忆', '上下文', '智能信号'],
-        upstream: ['Agent OS', 'Channels'],
-        downstream: ['Context Engine', 'Insights', 'Explorer'],
+        upstream: [],
+        downstream: [],
         source: 'https://sierra.ai/blog/agent-data-platform'
       },
       {
@@ -738,27 +807,149 @@
         users: ['合规团队', '平台工程师', '研发工程师', '产品经理'],
         inputs: ['Agent 配置变更', '检查策略', '审批要求', '发布计划'],
         outputs: ['审查记录', '批准状态', '分阶段发布', '可回滚版本'],
-        upstream: ['Agent Studio', 'Unity', 'Ghostwriter'],
-        downstream: ['Agent OS', 'Channels'],
+        upstream: [],
+        downstream: [],
         source: 'https://sierra.ai/blog/release-governance-guardrails-for-agents-at-scale'
       }
     ];
 
+    const RELATIONSHIPS = [
+      ['Agent Studio', 'Agent SDK'],
+      ['Agent Studio', 'Agent OS'],
+      ['Agent Studio', 'Ghostwriter'],
+      ['Agent Studio', 'Persona Studio'],
+      ['Agent Studio', 'Release Governance'],
+      ['Agent Studio', 'Unity'],
+      ['Unity', 'Agent SDK'],
+      ['Unity', 'Agent OS'],
+      ['Unity', 'Release Governance'],
+      ['Ghostwriter', 'Agent Studio'],
+      ['Ghostwriter', 'Persona Studio'],
+      ['Ghostwriter', 'Release Governance'],
+      ['Agent SDK', 'Agent OS'],
+      ['Agent SDK', 'Browser Tasks'],
+      ['Agent SDK', 'Unity'],
+      ['Agent SDK', 'Release Governance'],
+      ['Agent OS', 'Tandem Voice'],
+      ['Agent OS', 'Context Engine'],
+      ['Agent OS', 'Insights'],
+      ['Agent OS', 'Channels'],
+      ['Agent OS', 'Browser Tasks'],
+      ['Agent OS', 'Agent Data Platform'],
+      ['Context Engine', 'Tandem Voice'],
+      ['Context Engine', 'Ghostwriter'],
+      ['Context Engine', 'Channels'],
+      ['Context Engine', 'Insights'],
+      ['Context Engine', 'Agent OS'],
+      ['Persona Studio', 'Tandem Voice'],
+      ['Persona Studio', 'Channels'],
+      ['Persona Studio', 'Agent OS'],
+      ['Tandem Voice', 'Channels'],
+      ['Tandem Voice', 'Insights'],
+      ['Channels', 'Insights'],
+      ['Channels', 'Agent Data Platform'],
+      ['Browser Tasks', 'Insights'],
+      ['Browser Tasks', 'Agent Data Platform'],
+      ['Insights', 'Explorer'],
+      ['Insights', 'Ghostwriter'],
+      ['Insights', 'Agent Studio'],
+      ['Explorer', 'Ghostwriter'],
+      ['Explorer', 'Agent Studio'],
+      ['Agent Data Platform', 'Context Engine'],
+      ['Agent Data Platform', 'Insights'],
+      ['Agent Data Platform', 'Explorer'],
+      ['Ghostwriter', 'Agent OS'],
+      ['Release Governance', 'Agent OS'],
+      ['Release Governance', 'Channels']
+    ];
+
+    function normalizeRelationships() {
+      const modulesByName = new Map(MODULES.map(module => [module.name, module]));
+
+      MODULES.forEach(module => {
+        module.upstream = [];
+        module.downstream = [];
+      });
+
+      RELATIONSHIPS.forEach(([fromName, toName]) => {
+        const from = modulesByName.get(fromName);
+        const to = modulesByName.get(toName);
+
+        if (!from || !to) {
+          throw new Error(`无效关系: ${fromName} -> ${toName}`);
+        }
+
+        if (!from.downstream.includes(toName)) from.downstream.push(toName);
+        if (!to.upstream.includes(fromName)) to.upstream.push(fromName);
+      });
+    }
+
     function renderModules() {
-      const container = document.querySelector('#overview');
-      container.innerHTML = MODULES.map(module => `
-        <article
-          class="module-card"
-          data-module="${module.id}"
-          data-category="${module.category}"
-          tabindex="0"
-          aria-label="${module.name}"
-        >
+      const container = document.querySelector('.module-grid');
+      const cards = MODULES.map(module => {
+        const card = document.createElement('article');
+
+        card.className = 'module-card';
+        card.dataset.module = module.id;
+        card.dataset.category = module.category;
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', module.name);
+        card.setAttribute('aria-describedby', 'relationship-caption');
+        card.innerHTML = `
           <h3>${module.name}</h3>
           <p>${module.purpose}</p>
           <span class="module-category">${module.category}</span>
-        </article>
-      `).join('');
+        `;
+
+        card.addEventListener('mouseenter', () => showRelationship(module.id));
+        card.addEventListener('mouseleave', clearRelationship);
+        card.addEventListener('focus', () => showRelationship(module.id));
+        card.addEventListener('blur', clearRelationship);
+        card.addEventListener('click', () => selectModule(module.id));
+        card.addEventListener('keydown', event => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.preventDefault();
+          selectModule(module.id);
+        });
+
+        return card;
+      });
+
+      container.replaceChildren(...cards);
+    }
+
+    function showRelationship(moduleId) {
+      const module = MODULES.find(item => item.id === moduleId);
+      if (!module) return;
+
+      const relatedNames = new Set([...module.upstream, ...module.downstream]);
+      const cards = document.querySelectorAll('.module-card');
+
+      cards.forEach(card => {
+        const cardModule = MODULES.find(item => item.id === card.dataset.module);
+        if (!cardModule) return;
+
+        if (cardModule.name === module.name) {
+          card.classList.add('relationship-source');
+        }
+
+        if (cardModule.name === module.name || relatedNames.has(cardModule.name)) {
+          card.classList.add('relationship-active');
+        }
+      });
+
+      const caption = document.querySelector('#relationship-caption');
+      caption.textContent = `上游：${module.upstream.join('、') || '无'}；下游：${module.downstream.join('、') || '无'}`;
+    }
+
+    function clearRelationship() {
+      document.querySelectorAll('.module-card').forEach(card => {
+        card.classList.remove('relationship-source', 'relationship-active');
+      });
+
+      const caption = document.querySelector('#relationship-caption');
+      caption.textContent = '悬停或聚焦模块，查看其上下游关系。';
     }
 
     function selectModule(id) {
@@ -779,19 +970,6 @@
       panel.dataset.activeModule = id;
     }
 
-    document.addEventListener('click', event => {
-      const card = event.target.closest('.module-card');
-      if (!card) return;
-      selectModule(card.dataset.module);
-    });
-
-    document.addEventListener('keydown', event => {
-      if (event.key !== 'Enter') return;
-      const card = event.target.closest('.module-card');
-      if (!card) return;
-      selectModule(card.dataset.module);
-    });
-
     function switchView(viewName) {
       document.querySelectorAll('.view-button').forEach(button => {
         button.classList.toggle('active', button.dataset.view === viewName);
@@ -806,6 +984,7 @@
       button.addEventListener('click', () => switchView(button.dataset.view));
     });
 
+    normalizeRelationships();
     renderModules();
   </script>
 </body>
