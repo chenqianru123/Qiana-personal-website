@@ -203,6 +203,69 @@
         source: 'https://sierra.ai/blog/release-governance-guardrails-for-agents-at-scale'
       }
     ];
+
+    function renderModules() {
+      const container = document.querySelector('#overview');
+      container.innerHTML = MODULES.map(module => `
+        <article
+          class="module-card"
+          data-module="${module.id}"
+          data-category="${module.category}"
+          tabindex="0"
+          aria-label="${module.name}"
+        >
+          <h3>${module.name}</h3>
+          <p>${module.purpose}</p>
+          <span class="module-category">${module.category}</span>
+        </article>
+      `).join('');
+    }
+
+    function selectModule(id) {
+      const module = MODULES.find(item => item.id === id);
+      if (!module) return;
+
+      const panel = document.querySelector('.detail-panel');
+      panel.innerHTML = `
+        <h2>${module.name}</h2>
+        <p><strong>定位：</strong>${module.purpose}</p>
+        <p><strong>使用者：</strong>${module.users.join('、')}</p>
+        <p><strong>输入：</strong>${module.inputs.join('、')}</p>
+        <p><strong>输出：</strong>${module.outputs.join('、')}</p>
+        <p><strong>上游：</strong>${module.upstream.join('、')}</p>
+        <p><strong>下游：</strong>${module.downstream.join('、')}</p>
+        <a href="${module.source}" target="_blank" rel="noopener">官方来源</a>
+      `;
+      panel.dataset.activeModule = id;
+    }
+
+    document.addEventListener('click', event => {
+      const card = event.target.closest('.module-card');
+      if (!card) return;
+      selectModule(card.dataset.module);
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Enter') return;
+      const card = event.target.closest('.module-card');
+      if (!card) return;
+      selectModule(card.dataset.module);
+    });
+
+    function switchView(viewName) {
+      document.querySelectorAll('.view-button').forEach(button => {
+        button.classList.toggle('active', button.dataset.view === viewName);
+      });
+      document.querySelectorAll('.view').forEach(section => {
+        section.classList.toggle('active', section.id === viewName);
+      });
+    }
+
+    document.querySelectorAll('.view-button').forEach(button => {
+      button.addEventListener('click', () => switchView(button.dataset.view));
+    });
+
+    renderModules();
   </script>
 </body>
 </html>
