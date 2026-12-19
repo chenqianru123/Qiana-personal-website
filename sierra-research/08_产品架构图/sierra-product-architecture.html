@@ -72,6 +72,7 @@
       background: rgba(255, 255, 255, 0.95);
       border-bottom: 1px solid var(--card-border);
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      -webkit-backdrop-filter: blur(8px);
       backdrop-filter: blur(8px);
     }
 
@@ -384,6 +385,22 @@
       text-align: center;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .view-button,
+      .module-card,
+      .layer,
+      .role-card {
+        transition: none;
+      }
+
+      .view-button:hover,
+      .module-card:hover,
+      .layer:hover,
+      .role-card:hover {
+        transform: none;
+      }
+    }
+
     @media (max-width: 1080px) {
       .flow-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -424,11 +441,13 @@
       }
 
       .detail-panel {
-        position: static;
+        position: sticky;
+        bottom: 16px;
+        z-index: 2;
         width: min(760px, calc(100% - 24px));
-        max-height: none;
+        max-height: 45vh;
         margin: 0 auto 24px;
-        overflow: visible;
+        overflow-y: auto;
       }
     }
 
@@ -479,10 +498,10 @@
   </header>
 
   <nav class="view-nav" aria-label="视图切换">
-    <button class="view-button active" data-view="overview">总览</button>
-    <button class="view-button" data-view="layers">分层</button>
-    <button class="view-button" data-view="flow">数据流</button>
-    <button class="view-button" data-view="roles">角色</button>
+    <button class="view-button active" data-view="overview" aria-pressed="true">总览</button>
+    <button class="view-button" data-view="layers" aria-pressed="false">分层</button>
+    <button class="view-button" data-view="flow" aria-pressed="false">数据流</button>
+    <button class="view-button" data-view="roles" aria-pressed="false">角色</button>
   </nav>
 
   <main class="architecture-shell">
@@ -547,11 +566,11 @@
         <article class="role-card"><h3>管理层</h3><p>关注价值、效率和结果</p></article>
       </div>
     </section>
-  </main>
 
-  <aside class="detail-panel" aria-live="polite">
-    <p class="detail-empty">点击任意模块查看详情</p>
-  </aside>
+    <aside class="detail-panel" aria-live="polite">
+      <p class="detail-empty">点击任意模块查看详情</p>
+    </aside>
+  </main>
 
   <script>
     const MODULES = [
@@ -776,6 +795,7 @@
     function switchView(viewName) {
       document.querySelectorAll('.view-button').forEach(button => {
         button.classList.toggle('active', button.dataset.view === viewName);
+        button.setAttribute('aria-pressed', String(button.dataset.view === viewName));
       });
       document.querySelectorAll('.view').forEach(section => {
         section.classList.toggle('active', section.id === viewName);
