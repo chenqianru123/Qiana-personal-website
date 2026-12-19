@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sierra 产品架构图</title>
+  <style></style>
+</head>
+<body>
+  <header class="page-header">
+    <h1>Sierra 产品架构图</h1>
+    <p class="subtitle">企业级 CX Agent 平台的全景视图</p>
+  </header>
+
+  <nav class="view-nav" aria-label="视图切换">
+    <button class="view-button active" data-view="overview">总览</button>
+    <button class="view-button" data-view="layers">分层</button>
+    <button class="view-button" data-view="flow">数据流</button>
+    <button class="view-button" data-view="roles">角色</button>
+  </nav>
+
+  <main class="architecture-shell">
+    <section id="overview" class="view active">
+      <!-- 模块卡片由 JavaScript 渲染 -->
+    </section>
+    <section id="layers" class="view">分层内容</section>
+    <section id="flow" class="view">数据流内容</section>
+    <section id="roles" class="view">角色内容</section>
+  </main>
+
+  <aside class="detail-panel" aria-live="polite">
+    <p class="detail-empty">点击任意模块查看详情</p>
+  </aside>
+
+  <script>
+    const MODULES = [
+      {
+        id: 'agent-os',
+        name: 'Agent OS',
+        category: 'platform',
+        purpose: 'Agent 平台运行底座，负责编排、部署、治理和运行。',
+        users: ['平台工程师', '研发工程师', '企业架构师'],
+        inputs: ['Journeys', 'Tools', 'Knowledge', 'Simulations'],
+        outputs: ['生产级 Agent 运行时'],
+        upstream: ['Agent SDK', 'Agent Studio', 'Unity'],
+        downstream: ['Channels', 'Tandem Voice', 'Integrations'],
+        source: 'https://sierra.ai/product'
+      },
+      {
+        id: 'agent-sdk',
+        name: 'Agent SDK',
+        category: 'developer',
+        purpose: '让开发者以代码方式编排多步骤 Agent 工作流，配置目标、护栏和技能。',
+        users: ['研发工程师', '平台工程师'],
+        inputs: ['客户目标', '工作流代码', '护栏', '技能', '系统集成'],
+        outputs: ['可部署的代码化 Agent 定义', '模拟与调试结果'],
+        upstream: ['开发者编码环境', 'Agent Studio', 'Unity'],
+        downstream: ['Agent OS', 'Release Governance'],
+        source: 'https://sierra.ai/product/agent-sdk'
+      },
+      {
+        id: 'agent-studio',
+        name: 'Agent Studio',
+        category: 'build',
+        purpose: '面向业务与 CX 团队的 Agent 构建和运营工作台，覆盖旅程、知识、集成、模拟和品牌设置。',
+        users: ['CX 团队', '产品经理', '运营团队'],
+        inputs: ['业务目标', '操作流程', '知识库', '系统集成', '品牌规范'],
+        outputs: ['Agent 配置', 'Journeys', '知识配置', '模拟结果'],
+        upstream: ['Ghostwriter', '业务流程与知识'],
+        downstream: ['Agent OS', 'Release Governance'],
+        source: 'https://sierra.ai/product/agent-studio'
+      },
+      {
+        id: 'unity',
+        name: 'Unity',
+        category: 'developer',
+        purpose: '让工程师、软件和 Agent 在各自熟悉的编码工具中协作同一个 Sierra Agent。',
+        users: ['研发工程师', '平台工程师', '产品经理'],
+        inputs: ['代码库', 'Agent 配置', '团队工具链', '业务规则'],
+        outputs: ['统一的 Agent 仓库版本', '可提交的变更'],
+        upstream: ['Agent SDK', 'Agent Studio'],
+        downstream: ['Agent OS', 'Release Governance'],
+        source: 'https://sierra.ai/blog/unity'
+      },
+      {
+        id: 'ghostwriter',
+        name: 'Ghostwriter',
+        category: 'build',
+        purpose: '通过自然语言描述、既有流程和客户反馈生成或改进 Agent 配置，并持续提出优化建议。',
+        users: ['CX 团队', '产品经理', '运营团队'],
+        inputs: ['目标描述', 'SOP', '访谈记录', '客户上下文', '运行数据'],
+        outputs: ['草稿旅程', '配置变更', '模拟建议', '改进建议'],
+        upstream: ['Agent Studio', 'Context Engine', 'Insights'],
+        downstream: ['Agent Studio', 'Agent OS', 'Release Governance'],
+        source: 'https://sierra.ai/blog/agents-as-a-service'
+      },
+      {
+        id: 'tandem-voice',
+        name: 'Tandem Voice',
+        category: 'runtime',
+        purpose: '为电话渠道提供低延迟语音运行能力，让 Agent 边听、边推理、边响应，并保持品牌语气。',
+        users: ['客户', 'CX 团队', '运营团队'],
+        inputs: ['语音通话', '客户上下文', 'Agent 配置', 'Persona 配置'],
+        outputs: ['自然语音对话', '实时问题解决', '人工交接上下文'],
+        upstream: ['Agent OS', 'Context Engine', 'Persona Studio'],
+        downstream: ['Channels', 'Insights'],
+        source: 'https://sierra.ai/product/voice'
+      },
+      {
+        id: 'context-engine',
+        name: 'Context Engine',
+        category: 'data',
+        purpose: '统一客户记忆、连续性和实时信号，让 Agent 在跨渠道互动中持续获得可用上下文。',
+        users: ['CX 团队', '产品经理', '数据团队', '企业架构师'],
+        inputs: ['客户数据', '交易数据', '互动记录', '实时行为信号', '业务规则'],
+        outputs: ['客户记忆', '连续上下文', '个性化推荐', '下一步行动建议'],
+        upstream: ['Agent Data Platform', 'Agent OS'],
+        downstream: ['Agent OS', 'Tandem Voice', 'Channels', 'Insights'],
+        source: 'https://sierra.ai/product/context-engine'
+      },
+      {
+        id: 'insights',
+        name: 'Insights',
+        category: 'intelligence',
+        purpose: '提供报表、指标、实验和可观测性，用于评估并持续优化 Agent 的业务表现。',
+        users: ['CX 团队', '产品经理', '数据分析师', '运营团队'],
+        inputs: ['互动数据', '业务指标', '实验配置', 'Agent 决策轨迹'],
+        outputs: ['分析报表', '实验结果', '告警', '优化建议'],
+        upstream: ['Agent OS', 'Channels', 'Tandem Voice', 'Browser Tasks'],
+        downstream: ['Explorer', 'Ghostwriter', 'Agent Studio'],
+        source: 'https://sierra.ai/product/insights'
+      },
+      {
+        id: 'explorer',
+        name: 'Explorer',
+        category: 'intelligence',
+        purpose: '用自然语言查询和分析真实客户对话与指标，回答问题并给出可行动建议。',
+        users: ['产品经理', '数据分析师', 'CX 团队'],
+        inputs: ['自然语言问题', '互动数据', '指标数据', '客户对话样本'],
+        outputs: ['答案', '趋势摘要', '改进建议'],
+        upstream: ['Insights', 'Agent Data Platform'],
+        downstream: ['Ghostwriter', 'Agent Studio'],
+        source: 'https://sierra.ai/product/explorer'
+      },
+      {
+        id: 'persona-studio',
+        name: 'Persona Studio',
+        category: 'experience',
+        purpose: '设计 Agent 的名称、性格、语音和多语言表达，让同一业务能力呈现不同品牌个性。',
+        users: ['品牌团队', 'CX 团队', '产品经理'],
+        inputs: ['品牌规范', '目标市场', '语气要求', '语言偏好'],
+        outputs: ['Persona 配置', '语音与语言风格'],
+        upstream: ['Agent Studio', 'Ghostwriter'],
+        downstream: ['Tandem Voice', 'Channels', 'Agent OS'],
+        source: 'https://sierra.ai/blog/introducing-voice-personas'
+      },
+      {
+        id: 'channels',
+        name: 'Channels',
+        category: 'delivery',
+        purpose: '一次构建后将 Agent 投放到语音、聊天、邮件、短信和消息等渠道，并保持一致体验。',
+        users: ['客户', 'CX 团队', '运营团队'],
+        inputs: ['Agent 配置', '客户消息', '渠道状态'],
+        outputs: ['跨渠道客户互动', '人工交接', '事件记录'],
+        upstream: ['Agent OS', 'Tandem Voice', 'Context Engine', 'Persona Studio'],
+        downstream: ['Insights', 'Agent Data Platform'],
+        source: 'https://sierra.ai/product/channels'
+      },
+      {
+        id: 'browser-tasks',
+        name: 'Browser Tasks',
+        category: 'runtime',
+        purpose: '让 Sierra Agent 登录业务人员使用的网页系统，代为完成原本只能在浏览器中处理的操作。',
+        users: ['客户', 'CX 团队', '业务运营团队'],
+        inputs: ['任务目标', '系统登录授权', '网页操作流程'],
+        outputs: ['完成的业务操作', '任务结果记录'],
+        upstream: ['Agent OS', 'Agent SDK'],
+        downstream: ['Insights', 'Agent Data Platform'],
+        source: 'https://sierra.ai/blog/browser-tasks'
+      },
+      {
+        id: 'agent-data-platform',
+        name: 'Agent Data Platform',
+        category: 'data',
+        purpose: '作为 Sierra Agent OS 的记忆和智能层，统一对话、结构化业务数据和上下文。',
+        users: ['数据团队', '企业架构师', '平台工程师'],
+        inputs: ['对话记录', '客户数据', '交易数据', '库存和政策等结构化数据'],
+        outputs: ['Agent 记忆', '上下文', '智能信号'],
+        upstream: ['Agent OS', 'Channels'],
+        downstream: ['Context Engine', 'Insights', 'Explorer'],
+        source: 'https://sierra.ai/blog/agent-data-platform'
+      },
+      {
+        id: 'release-governance',
+        name: 'Release Governance',
+        category: 'governance',
+        purpose: '为 Agent 变更提供检查、审批和分阶段发布，保障上线过程可控、可审计、可回滚。',
+        users: ['合规团队', '平台工程师', '研发工程师', '产品经理'],
+        inputs: ['Agent 配置变更', '检查策略', '审批要求', '发布计划'],
+        outputs: ['审查记录', '批准状态', '分阶段发布', '可回滚版本'],
+        upstream: ['Agent Studio', 'Unity', 'Ghostwriter'],
+        downstream: ['Agent OS', 'Channels'],
+        source: 'https://sierra.ai/blog/release-governance-guardrails-for-agents-at-scale'
+      }
+    ];
+  </script>
+</body>
+</html>
